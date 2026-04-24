@@ -1,0 +1,92 @@
+.my-orders-container {
+  padding: 2rem;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.my-orders-container h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.orders-table th {
+  background-color: #f7f7f7;
+  color: #444;
+}
+
+.item-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f5faff;
+  padding: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #007bff;
+}
+
+.item-info {
+  flex-grow: 1;
+}
+
+.item-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.item-details span {
+  margin-right: 10px;
+  color: #555;
+  font-size: 14px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 20px;
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.accepted {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.rejected {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.responsive-table {
+  overflow-x: auto;
+}
