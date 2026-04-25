@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import "./Inventory.css";
 import FilterDrawer from "./FilterDrawer"; // make sure path is correct
+import API from "../../api";
 
 const Inventory = () => {
   const [products, setProducts] = useState([]);
@@ -25,7 +25,7 @@ const Inventory = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/stocks");
+        const res = await API.get("/api/stocks");
         setProducts(res.data);
       } catch (err) {
         console.error("Failed to fetch products:", err);
@@ -228,7 +228,7 @@ export default Inventory;
 // Helpers
 export const getInventoryCount = async () => {
   try {
-    const res = await axios.get("http://localhost:5000/api/stocks");
+    const res = await API.get("/api/stocks");
     return res.data.length;
   } catch (err) {
     console.error("Failed to fetch count:", err);
@@ -238,7 +238,7 @@ export const getInventoryCount = async () => {
 
 export const getLowStockCount = async () => {
   try {
-    const res = await axios.get("http://localhost:5000/api/stocks");
+    const res = await API.get("/api/stocks");
     return res.data.filter((item) => item.quantity < 50).length;
   } catch (err) {
     console.error("Failed to fetch low stock count:", err);
@@ -248,7 +248,7 @@ export const getLowStockCount = async () => {
 
 export const getTotalStockValue = async () => {
   try {
-    const res = await axios.get("http://localhost:5000/api/stocks");
+    const res = await API.get("/api/stocks");
     return res.data.reduce((sum, item) => sum + item.quantity * item.unitPrice, 0);
   } catch (err) {
     console.error("Failed to fetch stock value:", err);

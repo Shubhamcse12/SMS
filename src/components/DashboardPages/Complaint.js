@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+
 import "./Complaint.css";
+import API from "../../api";
 
 function Complaint({ userType }) {
   const [mode, setMode] = useState("file");
@@ -33,7 +34,7 @@ function Complaint({ userType }) {
     const getUserDetails = async () => {
       if (userType === "user") {
         try {
-          const res = await axios.get("http://localhost:5000/api/users/me", {
+          const res = await API.get("/api/users/me", {
             withCredentials: true,
           });
           setUserDetails(res.data);
@@ -55,8 +56,7 @@ function Complaint({ userType }) {
   useEffect(() => {
     const delayDebounceFn = setTimeout(() => {
       if (searchTerm.length > 1) {
-        axios
-          .get(`http://localhost:5000/api/stocks/search?q=${searchTerm}`)
+        API.get(`/api/stocks/search?q=${searchTerm}`)
           .then((res) => setSuggestions(res.data))
           .catch((err) => console.error(err));
       } else {
@@ -71,7 +71,7 @@ function Complaint({ userType }) {
     try {
       const dataToSend = { ...formData, userType };
 
-      await axios.post("http://localhost:5000/api/complaints", dataToSend, {
+      await API.post("/api/complaints", dataToSend, {
         withCredentials: true,
       });
 
@@ -99,7 +99,7 @@ function Complaint({ userType }) {
     if (!trackInput) return alert("Please enter the required field");
 
     try {
-      const res = await axios.get("http://localhost:5000/api/complaints", {
+      const res = await API.get("/api/complaints", {
         params:
           trackMode === "complaintId"
             ? { complaintId: trackInput }
@@ -290,7 +290,7 @@ function Complaint({ userType }) {
                     <div className="proof-box">
                       <strong>Proof:</strong>
                       <img
-                        src={`http://localhost:5000${comp.proof}`}
+                        src={`${API.defaults.baseURL}${comp.proof}`}
                         alt="Proof"
                         className="proof-img"
                       />

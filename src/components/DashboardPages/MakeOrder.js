@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+
 import "./MakeOrder.css";
+import API from "../../api";
 
 const MakeOrder = ({ userType }) => {
   const [products, setProducts] = useState([]);
@@ -14,7 +15,7 @@ const MakeOrder = ({ userType }) => {
   useEffect(() => {
     const fetchUserDetails = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/users/me", {
+        const res = await API.get("/api/users/me", {
           withCredentials: true,
         });
        
@@ -29,7 +30,7 @@ const MakeOrder = ({ userType }) => {
   useEffect(() => {
     const fetchItems = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/stocks");
+        const res = await API.get("/api/stocks");
         setProducts(res.data);
         setFilteredProducts(res.data);
 
@@ -92,7 +93,7 @@ const MakeOrder = ({ userType }) => {
 
     try {
      
-      await axios.post("http://localhost:5000/api/orders", payload, {
+      await API.post("/api/orders", payload, {
         withCredentials: true,
       });
       alert("✅ Order placed successfully!");

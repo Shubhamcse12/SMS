@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
 import "./AdminActivity.css";
+import API from "../../api";
 
 const AdminActivity = () => {
   const [logs, setLogs] = useState([]);
@@ -9,7 +9,7 @@ const AdminActivity = () => {
   useEffect(() => {
     const fetchLogs = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/orders/logs");
+        const response = await API.get("/api/orders/logs");
         const sortedLogs = response.data.sort(
           (a, b) => new Date(b.date) - new Date(a.date)
         );

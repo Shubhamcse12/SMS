@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import "./LowStock.css";
+import API from "../../api";
 
 const LowStock = () => {
   const [lowStockItems, setLowStockItems] = useState([]);
@@ -15,7 +16,7 @@ const LowStock = () => {
   useEffect(() => {
     const fetchLowStockItems = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/stocks");
+        const res = await API.get("/api/stocks");
         const lowItems = res.data.filter((item) => item.quantity < 50);
         setLowStockItems(lowItems);
       } catch (err) {

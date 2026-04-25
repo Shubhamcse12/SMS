@@ -27,6 +27,7 @@ import MakeOrder from "./components/DashboardPages/MakeOrder";
 import AllocateOrder from "./components/DashboardPages/AllocateOrder";
 import MyOrders from "./components/DashboardPages/MyOrders";
 import AdminActivity from "./components/DashboardPages/AdminActivity";
+import API from "./api";
 
 function App() {
   const [userType, setUserType] = useState("guest");
@@ -36,9 +37,7 @@ function App() {
     const checkSession = async () => {
       const startTime = Date.now(); 
       try {
-        const res = await axios.get("http://localhost:5000/api/users/me", {
-          withCredentials: true,
-        });
+        const res = await API.get("/api/users/me");
         setUserType(res.data.userType);
       } catch {
         setUserType("guest");

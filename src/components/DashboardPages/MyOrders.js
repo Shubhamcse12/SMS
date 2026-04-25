@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+
 import "./MyOrders.css";
+import API from "../../api";
 
 const MyOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -9,9 +10,7 @@ const MyOrders = () => {
   useEffect(() => {
     const fetchOrders = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/orders/my-orders", {
-          withCredentials: true,
-        });
+        const res = await API.get("/api/orders/my-orders");
 
         if (!Array.isArray(res.data)) {
           console.error("⚠️ Expected array, got:", res.data);

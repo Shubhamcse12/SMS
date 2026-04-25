@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
 import './UserSignup.css';
-import axios from 'axios';
+
 import { useNavigate } from 'react-router-dom';
+import API from "../../api";
 
 function UserSignup() {
   const [formData, setFormData] = useState({
@@ -40,7 +41,7 @@ function UserSignup() {
     e.preventDefault();
 
     try {
-      const res = await axios.post('http://localhost:5000/api/users/signup', formData);
+      const res = await API.post("/api/users/signup", formData);
       alert(res.data.message);
 
       navigate('/');

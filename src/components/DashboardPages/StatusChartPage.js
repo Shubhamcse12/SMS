@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+
 import {
   PieChart,
   Pie,
@@ -14,6 +14,7 @@ import {
   CartesianGrid,
 } from "recharts";
 import "./StatusChartPage.css";
+import API from "../../api";
 
 const COLORS = {
   Available: "#4CAF50",
@@ -34,7 +35,7 @@ const StatusChartPage = () => {
   const fetchStockStatus = async () => {
     setLoading(true);
     try {
-      const res = await axios.get("http://localhost:5000/api/stocks");
+      const res = await API.get("/api/stocks");
       const stocks = res.data;
 
       let available = 0;

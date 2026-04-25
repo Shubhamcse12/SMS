@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import "./StockValue.css";
+import API from "../../api";
 
 const StockValue = () => {
   const [stockData, setStockData] = useState([]);
@@ -17,7 +18,7 @@ const StockValue = () => {
   useEffect(() => {
     const fetchStockData = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/stocks");
+        const res = await API.get("/api/stocks");
         setStockData(res.data);
       } catch (err) {
         console.error("Failed to fetch stock data:", err);

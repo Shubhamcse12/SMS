@@ -11,9 +11,10 @@ import {
   PieChart,
   Pie,
   Cell,
-} from "recharts"; // 🔄 added PieChart, Pie, Cell
-import axios from "axios";
+} from "recharts";
+
 import "./CategoryStockPage.css";
+import API from "../../api";
 
 const COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff8042", "#8dd1e1", "#a4de6c"];
 
@@ -26,7 +27,7 @@ const CategoryStockPage = () => {
   useEffect(() => {
     const fetchCategoryData = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/stocks/by-category");
+        const res = await API.get("/api/stocks/by-category");
         setCategories(res.data);
         setFiltered(res.data);
       } catch (error) {

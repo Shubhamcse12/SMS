@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "./AdminLogin.css";
-import axios from "axios";
+
 import { useNavigate } from "react-router-dom";
+import API from "../../api";
 
 function AdminLogin({ setUserType }) {
   const navigate = useNavigate();
@@ -40,12 +41,10 @@ function AdminLogin({ setUserType }) {
   }
 
   try {
-    const res = await axios.post(
-      "http://localhost:5000/api/admin/adminLogin",
-      {
-        username: formData.username,
-        password: formData.password,
-        captchaInput: formData.captchaInput,
+    const res = await API.post("/api/admin/adminLogin", {
+      username: formData.username,
+      password: formData.password,
+      captchaInput: formData.captchaInput,
         captchaServer: formData.captchaServer,
       },
       {

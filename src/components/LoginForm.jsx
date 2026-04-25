@@ -1,8 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
 import './LoginForm.css';
-import axios from 'axios';
+
 import { Link, useNavigate } from 'react-router-dom';
+import API from "../api";
 
 function LoginForm({ setUserType }) {
   const navigate = useNavigate();
@@ -34,21 +35,17 @@ function LoginForm({ setUserType }) {
   e.preventDefault();
 
   try {
-    const res = await axios.post('http://localhost:5000/api/users/login', {
+    const res = await API.post("/api/users/login", {
       email: formData.email,
       password: formData.password,
       captchaInput: formData.captchaInput,
       captchaServer: formData.captchaServer, 
-    }, {
-      withCredentials: true,
     });
 
     alert(res.data.message);
 
     
-    const me = await axios.get("http://localhost:5000/api/users/me", {
-      withCredentials: true,
-    });
+    const me = await API.get("/api/users/me");
 
     setUserType(me.data.userType); 
 

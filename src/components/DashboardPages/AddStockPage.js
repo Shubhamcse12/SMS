@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "./AddStockPage.css";
-import axios from "axios";
+
 import FilterDrawer from "./FilterDrawer";
+import API from "../../api";
 
 const AddStockPage = () => {
   const [formData, setFormData] = useState({
@@ -40,7 +41,7 @@ const AddStockPage = () => {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/stocks");
+      const res = await API.get("/api/stocks");
       setProducts(res.data);
     } catch (err) {
       console.error("Failed to fetch products:", err);
@@ -78,7 +79,7 @@ const AddStockPage = () => {
 
   const handleAddStock = async () => {
     try {
-      await axios.post("http://localhost:5000/api/stocks/add", formData);
+      await API.post("/api/stocks/add", formData);
       setSuccessMsg("✅ Stock item added successfully!");
       resetForm();
       fetchProducts();
@@ -89,7 +90,7 @@ const AddStockPage = () => {
 
   const handleEditStock = async () => {
     try {
-      await axios.put(`http://localhost:5000/api/stocks/${editId}`, formData);
+      await API.put(`/api/stocks/${editId}`, formData);
       setSuccessMsg("✅ Stock item updated successfully!");
       resetForm();
       fetchProducts();
@@ -123,7 +124,7 @@ const AddStockPage = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this item?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/stocks/${id}`);
+      await API.delete(`/api/stocks/${id}`);
       fetchProducts();
       alert("Item deleted successfully.");
     } catch (err) {

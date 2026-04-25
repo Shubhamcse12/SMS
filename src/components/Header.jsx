@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "./Header.css";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+
+import API from "../api";
 
 function Header({ userType, setUserType }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -12,9 +13,7 @@ function Header({ userType, setUserType }) {
     const fetchUserDetails = async () => {
       if (userType !== "guest") {
         try {
-          const res = await axios.get("http://localhost:5000/api/users/me", {
-            withCredentials: true,
-          });
+          const res = await API.get("/api/users/me");
           setUserDetails(res.data);
         } catch (err) {
           console.error("Failed to fetch user info", err);
@@ -26,11 +25,7 @@ function Header({ userType, setUserType }) {
 
   const handleLogout = async () => {
     try {
-      await axios.post(
-        "http://localhost:5000/api/users/logout",
-        {},
-        { withCredentials: true }
-      );
+      await API.post("/api/users/logout");
       setUserType("guest");
       setUserDetails(null);
       navigate("/");
